@@ -1,0 +1,269 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#f5f6f8;
+   width:80% ;
+  margin: auto;
+ 
+}
+
+.page-container{
+  /*margin:0px 100px 100px 100px;*/
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,0.1);
+
+
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+  background:#b08968;
+  color:white;
+  position:fixed;
+  width: 80%;
+ 
+}
+
+.navbar a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-size:14px;
+}
+
+/* ===== HERO SLIDER ===== */
+.hero-slider{
+  margin-top: 60px;
+  position:relative;
+  height:85vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+
+  background-size:cover;
+  background-position:center;
+  animation:heroSlider 15s infinite ease-in-out;
+}
+
+/* Background images animation */
+@keyframes heroSlider{
+  0%{
+    background-image:url('../img/slider1.jpg');
+  }
+  33%{
+    background-image:url('../img/slider2.jpg');
+  }
+  66%{
+    background-image:url('../img/slider3.jpg');
+  }
+  100%{
+    background-image:url('../img/slider6.jpg');
+  }
+}
+
+/* Overlay */
+.slider-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+}
+
+/* Content */
+.slider-content{
+  position:relative;
+  color:#fff;
+  max-width:800px;
+  padding:20px;
+  animation:fadeUp 1.2s ease;
+}
+
+.slider-heading{
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  margin-bottom:15px;
+}
+
+.slider-text{
+  font-size:18px;
+  line-height:1.6;
+  margin-bottom:30px;
+}
+
+/* Button */
+.slider-btn{
+  display:inline-block;
+  padding:14px 32px;
+  background:#c6a77d;
+  color:#fff;
+  text-decoration:none;
+  letter-spacing:2px;
+  font-size:12px;
+  border-radius:30px;
+  transition:.3s;
+}
+
+.slider-btn:hover{
+  background:#b8956c;
+  transform:translateY(-3px);
+}
+
+/* Animation */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;}
+}
+
+/* 📱 MOBILE */
+@media(max-width:768px){
+  .hero-slider{height:65vh;}
+  .slider-heading{font-size:30px;}
+  .slider-text{font-size:16px;}
+}
+
+/* SECTIONS */
+.section{
+  padding:70px 60px;
+}
+
+.section h2{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  margin-bottom:25px;
+}
+
+.soft-bg{
+  background:#f1f3f5;
+}
+
+/* ABOUT */
+.about{
+  display:flex;
+  gap:40px;
+  align-items:center;
+}
+
+.about img{
+  width:260px;
+  border-radius:14px;
+}
+
+/* FAMILY */
+.family-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+  width: 100%;
+}
+.family-cards img{
+  width: 100%;
+  height: 60%;
+}
+
+/* ===== GALLERY TABS ===== */
+.gallery-tabs{
+  margin-top:30px;
+}
+
+.gallery-tabs input{
+  display:none;
+}
+
+.gallery-tabs label{
+  padding:12px 26px;
+  margin-right:10px;
+  border-radius:30px;
+  cursor:pointer;
+  background:#eee;
+  font-size:14px;
+  transition:.3s;
+}
+
+.gallery-tabs input:checked + label{
+  background:#b08968;
+  color:white;
+}
+
+/* Gallery Grid */
+.gallery-content{
+  display:none;
+  margin-top:35px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  animation:fade .5s ease;
+}
+
+.gallery-content img{
+  width:100%;
+  border-radius:14px;
+  transition:transform .4s;
+}
+
+.gallery-content img:hover{
+  transform:scale(1.08);
+}
+
+/* Radio Logic */
+#personal:checked ~ .personal,
+#familyTab:checked ~ .family,
+#friends:checked ~ .friends{
+  display:grid;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;}
+}
+
+/* CONTACT */
+form{
+  max-width:450px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+input,textarea{
+  padding:14px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+button{
+  padding:14px;
+  background:#b08968;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* FOOTER */
+.contact-info,footer{
+  text-align:center;
+  padding:20px;
+}
+
+footer{
+  background:#9fa7a9;
+  color:white;
+}
+
+/* 📱 MOBILE */
+@media(max-width:768px){
+  .page-container{margin:20px;}
+  .navbar{flex-direction:column;}
+  .about{flex-direction:column;text-align:center;}
+  .section{padding:50px 25px;}
+}
